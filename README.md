@@ -1,68 +1,74 @@
 # csv_pipeline
 
-A simple yet effective ETL (Extract, Transform, Load) pipeline built using Python and Pandas to clean and preprocess raw CSV data.
+A streamlined Extract, Transform, Load (ETL) pipeline designed for cleaning and preprocessing raw CSV data. This project showcases modular data engineering practices using Python and Pandas.
 
-This project demonstrates how to structure a small data engineering workflow with reusable transformation logic.
+🚀 Key Features
+Intelligent Imputation: Handles missing values based on data types (Mean/Median for numerics, placeholders for strings).
 
-# Features
-✅ Removes duplicate records
-✅ Handles missing values intelligently
-✅ Cleans and standardizes text fields
-✅ Converts and validates date columns
-✅ Outputs a clean, analysis-ready dataset
-✅ Modular and easy-to-extend pipeline
+Data Sanitization: Trims whitespace, standardizes text, and removes duplicates.
+
+Temporal Validation: Converts and validates date formats, stripping invalid entries.
+
+Modular Design: Separates execution logic from transformation functions for easy scalability.
+
 🧩 Project Structure
+Plaintext
 .
-├── main.py          # Pipeline execution script
-├── transform.py     # Data cleaning logic
-├── data.csv         # Input dataset
-├── cleaned_data.csv # Output dataset
-⚙️ How It Works
+├── main.py          # Entry point & pipeline orchestration
+├── transform.py     # Reusable transformation logic
+├── data.csv         # Raw input dataset
+└── cleaned_data.csv # Final processed output
+⚙️ The Workflow
 1. Extract
-
-Reads raw data from a CSV file.
+Loads raw data into a Pandas DataFrame from local CSV sources.
 
 2. Transform
+The core logic resides in transform.py, performing the following:
 
-Applies multiple cleaning steps:
+Deduplication: Removes exact row matches.
 
-Removes duplicates
-Fills missing values:
-name → "Unknown"
-email → default placeholder
-age → mean value
-salary → median value
-Converts join_date to datetime
-Drops invalid/missing dates
-Trims whitespace in text fields
+Missing Value Handling:
+
+Name: Defaults to "Unknown"
+
+Email: Sets default placeholder
+
+Age/Salary: Imputes via Mean/Median
+
+Standardization: Trims text and casts join_date to standard datetime objects.
+
 3. Load
+Exports the processed, analysis-ready data to cleaned_data.csv.
 
-Saves the cleaned dataset to a new CSV file.
+🛠️ Getting Started
+Prerequisites
 
-▶️ Usage
+Python 3.x
+
+Pandas library
+
+Installation & Execution
+
+Clone this repository.
+
 Install dependencies:
-pip install pandas
-Place your dataset as data.csv
-Run the pipeline:
-python main.py
-Get cleaned output:
-cleaned_data.csv
-📌 Example Use Cases
-Preparing datasets for analysis or ML models
-Cleaning messy CSV exports
-Learning ETL pipeline fundamentals
-Building a base for scalable data workflows
-🛠️ Future Improvements
-Add logging instead of print statements
-CLI arguments for dynamic file paths
-Data validation & schema checks
-Unit tests for transformation logic
-Support for multiple file formats (Excel, JSON)
-🤝 Contributing
 
-Contributions, ideas, and improvements are welcome!
-Feel free to open issues or submit pull requests.
+Bash
+pip install pandas
+Place your raw file in the directory as data.csv.
+
+Run the pipeline:
+
+Bash
+python main.py
+📈 Roadmap & Improvements
+[ ] Logging: Replace print statements with structured logging.
+
+[ ] CLI Support: Add argparse for dynamic input/output paths.
+
+[ ] Validation: Implement schema checks (Pydantic or Great Expectations).
+
+[ ] Unit Testing: Add pytest for transformation logic.
 
 📄 License
-
-This project is open-source and available under the MIT License.
+Distributed under the MIT License. See LICENSE for more information.
