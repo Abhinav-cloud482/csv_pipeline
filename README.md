@@ -2,7 +2,7 @@
 
 A streamlined Extract, Transform, Load (ETL) pipeline designed for cleaning and preprocessing raw CSV data. This project showcases modular data engineering practices using Python and Pandas.
 
-🚀 Key Features
+## Key Features
 Intelligent Imputation: Handles missing values based on data types (Mean/Median for numerics, placeholders for strings).
 
 Data Sanitization: Trims whitespace, standardizes text, and removes duplicates.
